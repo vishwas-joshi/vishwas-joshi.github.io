@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #1a365d;
+      --accent-color: #2b6cb0;
+      --text-main: #2d3748;
+      --text-muted: #718096;
+      --bg-color: #ffffff;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-color);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1050px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 3.5rem;
+    }
+
+    /* Sidebar Profile */
+    .sidebar {
+      text-align: left;
+    }
+
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border-color);
+      margin-bottom: 1.2rem;
+    }
+
+    .sidebar h1 {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      margin-bottom: 0.25rem;
+    }
+
+    .sidebar .role {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .sidebar .org {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .social-links {
+      list-style: none;
+    }
+
+    .social-links li {
+      margin-bottom: 0.6rem;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+      color: var(--accent-color);
+    }
+
+    .social-links i {
+      width: 18px;
+      color: var(--text-muted);
+    }
+
+    /* Content Sections */
+    section {
+      margin-bottom: 2.8rem;
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    /* Timeline / Items */
+    .item {
+      margin-bottom: 1.5rem;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .item-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .item-subtitle {
+      font-size: 0.92rem;
+      color: var(--accent-color);
+      margin-bottom: 0.4rem;
+    }
+
+    .item-desc {
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .tags {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      background: #edf2f7;
+      color: #4a5568;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      margin-top: 0.4rem;
+      margin-right: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .sidebar {
+        text-align: center;
+      }
+      .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="nav-brand">Your Name</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <!-- Replace src with your uploaded photo filename, e.g., "profile.jpg" -->
+      <img src="https://via.placeholder.com/180" alt="Profile Photo" class="profile-img">
+      <h1>Your Name</h1>
+      <div class="role">Software Engineer / Researcher</div>
+      <div class="org">Your University or Company</div>
+
+      <ul class="social-links">
+        <li><a href="mailto:you@example.com"><i class="fas fa-envelope"></i> Email</a></li>
+        <li><a href="https://github.com/yourusername" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+        <li><a href="https://linkedin.com/in/yourusername" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+        <li><a href="https://scholar.google.com" target="_blank"><i class="fas fa-graduation-cap"></i> Google Scholar</a></li>
+        <li><a href="resume.pdf" target="_blank"><i class="fas fa-file-pdf"></i> Download CV</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <section id="about">
+        <h2>About Me</h2>
+        <p>
+          Hello! I am a [Your Role, e.g., Graduate Student / Machine Learning Engineer] passionate about [Your Key Interests, e.g., scalable distributed systems, computer vision, and full-stack development].
+        </p>
+        <p>
+          Currently, I work on [briefly describe your current project or research focus]. Previously, I completed my [Degree] at [Institution], where I focused on [key area].
+        </p>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Software Engineering Intern</span>
+            <span class="item-date">May 2025 – Aug 2025</span>
+          </div>
+          <div class="item-subtitle">Company Name, Location</div>
+          <p class="item-desc">
+            Designed and implemented a real-time data ingestion pipeline reducing latency by 35%. Collaborated with cross-functional teams to deploy containerized microservices.
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Undergraduate Researcher</span>
+            <span class="item-date">Aug 2024 – Apr 2025</span>
+          </div>
+          <div class="item-subtitle">Lab Name, University Name</div>
+          <p class="item-desc">
+            Conducted experiments on transformer-based architectures for low-resource NLP tasks under the supervision of Prof. Name.
+          </p>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Selected Projects & Publications</h2>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Project or Paper Title One</span>
+            <span class="item-date">2025</span>
+          </div>
+          <div class="item-desc">
+            A brief two-sentence summary of what you built or published, the problem it solves, and the measurable outcome or technology used.
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Docker</span>
+          </div>
+          <a href="https://github.com/yourusername/repo" class="btn-link" target="_blank"><i class="fab fa-github"></i> Code</a>
+          <a href="#" class="btn-link" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Project Title Two</span>
+            <span class="item-date">2024</span>
+          </div>
+          <div class="item-desc">
+            Built an interactive analytics dashboard to visualize real-time telemetry data across 50+ edge nodes.
+          </div>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Node.js</span>
+          </div>
+          <a href="https://github.com/yourusername/repo2" class="btn-link" target="_blank"><i class="fab fa-github"></i> Code</a>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">B.Tech / M.S. in Computer Science</span>
+            <span class="item-date">2022 – 2026</span>
+          </div>
+          <div class="item-subtitle">Your University Name</div>
+          <p class="item-desc">CGPA: X.XX / 10.0 • Relevant Coursework: Data Structures, Algorithms, Machine Learning, Operating Systems.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    &copy; 2026 Your Name. Hosted on GitHub Pages.
+  </footer>
+
+</body>
+</html>
